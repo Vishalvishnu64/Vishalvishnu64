@@ -1,0 +1,51 @@
+name: Refresh profile cards
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 3 * * 1'
+  push:
+    paths:
+      - '.github/workflows/profile-cards.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Render public activity
+        uses: stats-organization/github-readme-stats-action@d82657a0e215a28ec48bfc9b3987999a279f93be # v1.2.0
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&custom_title=Public%20activity&hide_rank=true&show_icons=true&hide=stars&card_width=370&bg_color=0C1B28&title_color=8FE9D2&text_color=E1EAF0&icon_color=ABAAFA&border_color=294454&border_radius=12&disable_animations=true
+          path: assets/activity.svg
+          token: ${{ github.token }}
+
+      - name: Render language breakdown
+        uses: stats-organization/github-readme-stats-action@d82657a0e215a28ec48bfc9b3987999a279f93be # v1.2.0
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&custom_title=Languages%20by%20code%20volume&layout=compact&langs_count=6&card_width=370&exclude_repo=${{ github.repository_owner }}&bg_color=0C1B28&title_color=8FE9D2&text_color=E1EAF0&border_color=294454&border_radius=12&disable_animations=true
+          path: assets/languages.svg
+          token: ${{ github.token }}
+
+      - name: Publish both cards after checking their contents
+        run: |
+          grep -q 'data-testid="commits"' assets/activity.svg
+          grep -q 'data-testid="lang-name"' assets/languages.svg
+          git add -- assets/activity.svg assets/languages.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh public GitHub activity and language cards"
+          git pull --rebase
+          git push
