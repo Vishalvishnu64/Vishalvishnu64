@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="132" viewBox="0 0 120 66" shape-rendering="crispEdges" role="img" aria-labelledby="t">
+  <title id="t">Aura — a magnifying glass over saved screen captures</title>
+  <defs><pattern id="d" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0h1v1H0z" fill="#576280"/></pattern></defs>
+  <rect width="120" height="66" fill="#202b40"/><rect y="47" width="120" height="19" fill="url(#d)"/>
+  <path d="M17 19h49v31H17z" fill="#101b2c"/><path d="M20 15h48v32H20z" fill="#566581"/>
+  <path d="M28 10h55v34H28z" fill="#a6a0b2"/><path d="M30 12h51v30H30z" fill="#334961"/>
+  <path d="M34 17h56v34H34z" fill="#171d2e"/><path d="M33 15h55v34H33z" fill="#ece1c8"/>
+  <path d="M36 18h49v5H36z" fill="#dba976"/><path d="M38 20h2v1h-2zm4 0h2v1h-2z" fill="#553c4a"/>
+  <path d="M36 25h49v21H36z" fill="#314a60"/><path d="m36 40 8-8 8 8 10-11 9 10 8-6 6 7v6H36z" fill="#6f9b9a"/>
+  <path d="M76 30h10v2h4v3h2v9h-2v4h-4v2H76v-2h-4v-3h-2V35h2v-3h4z" fill="#1b2434"/>
+  <path d="M75 28h10v2h4v3h2v9h-2v4h-4v2H75v-2h-4v-4h-2v-9h2v-3h4z" fill="#ffba76"/>
+  <path d="M76 32h8v2h3v7h-3v3h-8v-2h-3v-8h3z" fill="#40716f"/>
+  <path d="M76 34h6v2h-5v4h-2v-5h1z" fill="#d1eee2"/>
+  <path d="M87 44h4v3h3v3h3v3h3v4h-5v-3h-3v-3h-3v-3h-2z" fill="#e89964"/>
+</svg>

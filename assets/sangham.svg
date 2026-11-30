@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="132" viewBox="0 0 120 66" shape-rendering="crispEdges" role="img" aria-labelledby="t">
+  <title id="t">Sangham — an open cash ledger and a pencil</title>
+  <defs><pattern id="d" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0h1v1H0z" fill="#785850"/></pattern></defs>
+  <rect width="120" height="66" fill="#493b40"/><rect y="47" width="120" height="19" fill="url(#d)"/>
+  <path d="M20 17h32l5 4 6-4h28v38H62l-5 3-5-3H20z" fill="#302837"/>
+  <path d="M17 15h32l7 3 7-3h27v37H62l-6 3-7-3H17z" fill="#a66c50"/>
+  <path d="M20 12h28l7 4v34l-7-3H20z" fill="#e9cba0"/><path d="M57 16l7-4h23v35H64l-7 3z" fill="#f6e3ba"/>
+  <path d="M24 19h19v2H24zm0 7h24v1H24zm0 6h24v1H24zm0 6h24v1H24zm0 6h24v1H24z" fill="#ac8d79"/>
+  <path d="M63 19h16v2H63zm0 7h19v1H63zm0 6h19v1H63zm0 6h19v1H63zm0 6h19v1H63z" fill="#bb9e7f"/>
+  <path d="M43 19h1v25h-1zm33 2h1v24h-1z" fill="#c68872"/>
+  <g transform="translate(90 13) rotate(28)"><path d="M0 0h5v29L2 35l-2-6z" fill="#e8a257"/><path d="M0 0h5v4H0z" fill="#efb0a2"/><path d="M0 5h5v2H0z" fill="#c0cfce"/><path d="M0 28h5l-3 7z" fill="#e6d3af"/><path d="m1 32 2 0-1 3z" fill="#352e39"/></g>
+</svg>
