@@ -22,21 +22,19 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - name: Render public activity
-        uses: stats-organization/github-readme-stats-action@d82657a0e215a28ec48bfc9b3987999a279f93be # v1.2.0
-        with:
-          card: stats
-          options: username=${{ github.repository_owner }}&custom_title=Public%20activity&hide_rank=true&show_icons=true&hide=stars&card_width=370&bg_color=0C1B28&title_color=8FE9D2&text_color=E1EAF0&icon_color=ABAAFA&border_color=294454&border_radius=12&disable_animations=true
-          path: assets/activity.svg
-          token: ${{ github.token }}
-
-      - name: Render language breakdown
-        uses: stats-organization/github-readme-stats-action@d82657a0e215a28ec48bfc9b3987999a279f93be # v1.2.0
-        with:
-          card: top-langs
-          options: username=${{ github.repository_owner }}&custom_title=Languages%20by%20code%20volume&layout=compact&langs_count=6&card_width=370&exclude_repo=${{ github.repository_owner }}&bg_color=0C1B28&title_color=8FE9D2&text_color=E1EAF0&border_color=294454&border_radius=12&disable_animations=true
-          path: assets/languages.svg
-          token: ${{ github.token }}
+      - name: Fetch public cards from GitHub Readme Stats
+        env:
+          PROFILE_OWNER: ${{ github.repository_owner }}
+        run: |
+          mkdir -p assets
+          api='https://github-readme-stats.vercel.app/api'
+          theme='bg_color=0C1B28&title_color=8FE9D2&text_color=E1EAF0&icon_color=ABAAFA&border_color=294454&border_radius=12&disable_animations=true&card_width=370'
+          curl --fail --location --retry 3 --max-time 45 \
+            "$api?username=$PROFILE_OWNER&$theme&custom_title=Public%20activity&hide_rank=true&show_icons=true&hide=stars" \
+            --output assets/activity.svg
+          curl --fail --location --retry 3 --max-time 45 \
+            "$api/top-langs/?username=$PROFILE_OWNER&$theme&custom_title=Languages%20by%20code%20volume&layout=compact&langs_count=6&exclude_repo=$PROFILE_OWNER" \
+            --output assets/languages.svg
 
       - name: Publish both cards after checking their contents
         run: |
