@@ -9,7 +9,7 @@
         aria-labelledby="descId"
       >
         <title id="titleId">Public contributions, Rank: C</title>
-        <desc id="descId">Total Commits  (last year) : 69, Total Issues: 0, Contributed to (last year): 0</desc>
+        <desc id="descId">Total Commits  (last year) : 64, Total Issues: 0, Contributed to (last year): 0</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 244.03379297166558;
+        stroke-dashoffset: 244.51671116231827;
       }
     }
   
@@ -151,7 +151,7 @@
         x="219.01"
         y="12.5"
         data-testid="commits"
-      >69</text>
+      >64</text>
     </g>
   </g><g transform="translate(0, 25)">
     <g class="stagger" style="animation-delay: 600ms" transform="translate(25, 0)">
